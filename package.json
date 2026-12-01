@@ -1,0 +1,11 @@
+{
+  "name": "vanilla-web-components",
+  "type": "module",
+  "devDependencies": {
+    "vite": "^8.4.0"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "make": "bun build index.ts --outdir ./build"
+  }
+}

@@ -1,12 +1,12 @@
-import { MultiLink } from "./MultiLink";
+import { VWCMultiLink } from "./VWCMultiLink";
 import { client } from "../util";
 
 if (client && !customElements.get("multi-link")) {
-  customElements.define("multi-link", MultiLink);
+  customElements.define("multi-link", VWCMultiLink);
 }
 
-export { MultiLink };
+export { VWCMultiLink };
 
 export interface HTMLElementTagNameMap {
-  "multi-link": MultiLink;
+  "multi-link": VWCMultiLink;
 }

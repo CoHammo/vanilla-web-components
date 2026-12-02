@@ -12,13 +12,30 @@
         </vwc-carousel>
         <multi-link>
             Hello
-            <a href="/">World!</a>
+            <a slot="links" href="/">World!</a>
+            <a slot="links" href="/">HeHeHe</a>
         </multi-link>
     </body>
     <style>
+        body {
+            display: flex;
+            /*align-items: center;*/
+            gap: 20px;
+        }
+
         vwc-carousel {
-            width: 800px;
-            height: 600px;
+            width: 600px;
+            height: 300px;
+        }
+
+        multi-link::part(main) {
+            background-color: lightgray;
+            width: 100px;
+            height: 40px;
+            padding: 8px;
+        }
+
+        multi-link::part(links) {
         }
     </style>
 </html>

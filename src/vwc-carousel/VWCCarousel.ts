@@ -8,7 +8,7 @@ function init(): void {
     template = document.createElement("template");
     template.innerHTML = `
     <button part="button prev-button" id="prev" aria-label="Previous">
-      <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="25%" viewBox="0 0 24 24">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
         <path d="M0 0h24v24H0z" fill="none" />
         <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 6l-6 6l6 6" />
       </svg>
@@ -19,7 +19,7 @@ function init(): void {
       </div>
     </div>
     <button part="button next-button" id="next" aria-label="Next">
-      <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="25%" viewBox="0 0 24 24">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
         <path d="M0 0h24v24H0z" fill="none" />
         <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6" />
       </svg>
@@ -56,12 +56,12 @@ function init(): void {
     button {
       position: absolute;
       height: 100%;
-      width: var(--button-width, 20%);
+      width: var(--button-width, 18%);
       z-index: 1;
       outline: none;
       border: none;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.35s ease;
       opacity: 0.4;
       background-color: #00000000;
       &:hover, &:active {
@@ -95,7 +95,7 @@ function init(): void {
     }
 
     .icon {
-      width: var(--icon-size, 28%);
+      width: var(--icon-size, 36%);
       color: var(--icon-color, black);
     }
   `);
@@ -121,7 +121,7 @@ function init(): void {
  *
  * duration: Controls only the duration of the transition animation when the item index is changed.
  */
-export class VwcCarousel extends Component {
+export class VWCCarousel extends Component {
   static observedAttributes: string[] = [
     "outside",
     "autoslide",
@@ -144,9 +144,9 @@ export class VwcCarousel extends Component {
       const shadow = this.attachShadow({ mode: "open" });
       shadow.adoptedStyleSheets = [sheet];
       shadow.appendChild(template.content.cloneNode(true));
-      this.prev = shadow.getElementById("prev") as HTMLButtonElement;
-      this.next = shadow.getElementById("next") as HTMLButtonElement;
-      this.track = shadow.getElementById("track") as HTMLDivElement;
+      this.prev = shadow.querySelector('button[id="prev"]');
+      this.next = shadow.querySelector('button[id="next"]');
+      this.track = shadow.querySelector('div[id="track"]');
     }
   }
 
@@ -215,7 +215,7 @@ export class VwcCarousel extends Component {
         this.style.setProperty("--duration", newValue);
         break;
       default:
-        console.log(`Invalid VwcCarousel attribute: ${name}, ${newValue}`);
+        console.log(`Invalid VwcCarousel attribute: ${name}="${newValue}"`);
     }
   }
 }

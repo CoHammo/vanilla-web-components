@@ -7,17 +7,17 @@ function init(): void {
   if (template === null) {
     template = document.createElement("template");
     template.innerHTML = `
+    <div id="view">
+      <div id="track">
+        <slot></slot>
+      </div>
+    </div>
     <button part="button prev-button" id="prev" aria-label="Previous">
       <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
         <path d="M0 0h24v24H0z" fill="none" />
         <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 6l-6 6l6 6" />
       </svg>
     </button>
-    <div id="view">
-      <div id="track">
-        <slot></slot>
-      </div>
-    </div>
     <button part="button next-button" id="next" aria-label="Next">
       <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
         <path d="M0 0h24v24H0z" fill="none" />
@@ -34,7 +34,6 @@ function init(): void {
       display: flex;
       flex-direction: row;
       box-sizing: border-box;
-      overflow: hidden;
     }
 
     #track {
@@ -57,15 +56,17 @@ function init(): void {
       position: absolute;
       height: 100%;
       width: var(--button-width, 18%);
-      z-index: 1;
-      outline: none;
+      outline: 2px solid transparent;
       border: none;
       cursor: pointer;
-      transition: all 0.35s ease;
+      transition: all 0.3s;
       opacity: 0.4;
       background-color: #00000000;
-      &:hover, &:active {
+      &:hover, &:active, &:focus {
         opacity: 1;
+      }
+      &:focus {
+        outline: 2px solid black;
       }
       &.outside {
         position: static;
@@ -75,6 +76,7 @@ function init(): void {
     }
     #prev {
       left: 0px;
+      order: -1;
       background: linear-gradient(to right, #00000070, #00000000);
       &.outside {
         background: #00000000;
@@ -181,18 +183,17 @@ export class VWCCarousel extends Component {
     if (oldValue === newValue) return;
     switch (name) {
       case "outside":
+        console.log(`outside attribute: ${newValue}`);
         if (newValue === "") {
-          this.prev.classList.remove("outside");
-          this.next.classList.remove("outside");
-        } else {
           this.prev.classList.add("outside");
           this.next.classList.add("outside");
+        } else {
+          this.prev.classList.remove("outside");
+          this.next.classList.remove("outside");
         }
         break;
       case "autoslide":
         if (newValue === "") {
-          clearInterval(this.timer);
-        } else if (newValue === "true") {
           this.setAuto(5000);
         } else {
           let delay = parseInt(newValue, 10);

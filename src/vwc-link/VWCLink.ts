@@ -9,8 +9,9 @@ function init(): void {
     template.innerHTML = `
       <button part="main">
         <slot></slot>
+        <div id="underline"></div>
       </button>
-      <div part="links">
+      <div id="menu" part="menu">
         <slot name="links"></slot>
       </div>
   `;
@@ -23,31 +24,45 @@ function init(): void {
     }
 
     button {
+      position: relative;
       background: none;
       border: none;
-      cursor: pointer;
       anchor-name: --anchor;
     }
 
-    div {
-      opacity: 0;
+    #underline {
       position: absolute;
-      box-sizing: border-box;
-      position-anchor: --anchor;
+      width: 0px;
+      border-top: 4px solid black;
+      transition: width 0.4s;
+
+      &.show {
+        width: 100%;
+      }
+    }
+
+    #menu {
       display: none;
+      position: absolute;
+      position-anchor: --anchor;
+      position-area: bottom center;
+      justify-self: start;
+      opacity: 0;
+      box-sizing: border-box;
       flex-direction: column;
       gap: 6px;
+      border-radius: 4px;
       background-color: lightgray;
       padding: 8px 10px;
-      transition: opacity 0.15s ease-in, display 0.15s ease-in allow-discrete;
-      top: calc(anchor(bottom));
-      left: anchor(left);
-      border-radius: 4px;
-    }
-    div.show {
-      display: flex;
-      opacity: 1;
-      @starting-style { opacity: 0; }
+      transition:
+        opacity 0.3s,
+        display 0.3s allow-discrete;
+
+      &.show {
+        display: flex;
+        opacity: 1;
+        @starting-style { opacity: 0; }
+      }
     }
   `);
   }
@@ -57,10 +72,11 @@ function init(): void {
  * Vanilla Web Components MultiLink.
  * This component includes the following custom attributes:
  */
-export class VWCMultiLink extends Component {
-  static observedAttributes: string[] = [];
-  button: HTMLButtonElement;
-  links: HTMLDivElement;
+export class VWCLink extends Component {
+  static observedAttributes: string[] = [""];
+  #main: HTMLButtonElement;
+  #menu: HTMLDivElement;
+  #underline: HTMLDivElement;
 
   constructor() {
     super();
@@ -71,23 +87,20 @@ export class VWCMultiLink extends Component {
       });
       shadow.adoptedStyleSheets = [sheet];
       shadow.appendChild(template.content.cloneNode(true));
-      this.button = shadow.querySelector("button");
-      this.links = shadow.querySelector("div");
+      this.#main = shadow.querySelector("button");
+      this.#menu = shadow.querySelector('div[id="menu"]');
+      this.#underline = shadow.querySelector('div[id="underline"]');
     }
   }
 
   connectedCallback(): void {
     this.onmouseenter = () => {
-      this.links.classList.add("show");
-      setTimeout(() => {
-        this.button.onclick = () => {
-          this.links.classList.toggle("show");
-        };
-      }, 0);
+      this.#underline.classList.add("show");
+      this.#menu.classList.add("show");
     };
     this.onmouseleave = () => {
-      this.links.classList.remove("show");
-      this.button.onclick = undefined;
+      this.#underline.classList.remove("show");
+      this.#menu.classList.remove("show");
     };
   }
 
@@ -101,11 +114,7 @@ export class VWCMultiLink extends Component {
     if (oldValue === newValue) return;
     switch (name) {
       default:
-        console.log(`Invalid MultiLink attribute: ${name}="${newValue}"`);
+        console.log(`Invalid VWCLink attribute: ${name}="${newValue}"`);
     }
-  }
-
-  toggleShow(): void {
-    this.links.classList.toggle("show");
   }
 }

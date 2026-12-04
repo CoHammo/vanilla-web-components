@@ -9,8 +9,8 @@ function init(): void {
     template.innerHTML = `
       <button part="main">
         <slot></slot>
-        <div id="underline"></div>
       </button>
+      <div part="underline" id="underline"></div>
       <div id="menu" part="menu">
         <slot name="links"></slot>
       </div>
@@ -31,13 +31,23 @@ function init(): void {
     }
 
     #underline {
-      position: absolute;
-      width: 0px;
-      border-top: 4px solid black;
-      transition: width 0.4s;
+      display: none;
+    }
 
+    #underline.allow {
+      display: block;
+      position: absolute;
+      width: 100%;
+      border-top: 4px solid black;
+      transition: transform 0.3s;
+      transform: scaleX(0);
+      transform-origin: var(--from, center);
+      position-anchor: --anchor;
+      position-area: center;
+      margin-bottom: 2px;
+      align-self: end;
       &.show {
-        width: 100%;
+        transform: scaleX(1);
       }
     }
 
@@ -57,7 +67,6 @@ function init(): void {
       transition:
         opacity 0.3s,
         display 0.3s allow-discrete;
-
       &.show {
         display: flex;
         opacity: 1;
@@ -72,8 +81,8 @@ function init(): void {
  * Vanilla Web Components MultiLink.
  * This component includes the following custom attributes:
  */
-export class VWCLink extends Component {
-  static observedAttributes: string[] = [""];
+export class VWCRichLink extends Component {
+  static observedAttributes: string[] = ["underline"];
   #main: HTMLButtonElement;
   #menu: HTMLDivElement;
   #underline: HTMLDivElement;
@@ -113,8 +122,16 @@ export class VWCLink extends Component {
   ): void {
     if (oldValue === newValue) return;
     switch (name) {
+      case "underline":
+        if (newValue === null) {
+          this.#underline.classList.remove("allow");
+        } else {
+          this.#underline.classList.add("allow");
+          this.#underline.style.setProperty("--from", newValue);
+        }
+        break;
       default:
-        console.log(`Invalid VWCLink attribute: ${name}="${newValue}"`);
+        console.log(`Invalid VWCRichLink attribute: ${name}="${newValue}"`);
     }
   }
 }

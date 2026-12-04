@@ -10,11 +10,11 @@
             <div>Hello</div>
             <div>World!</div>
         </vwc-carousel>
-        <vwc-link id="vwclink">
+        <rich-link id="richlink" underline>
             Hello
             <a slot="links" href="/">World!</a>
             <a slot="links" href="/">HeHeHe</a>
-        </vwc-link>
+        </rich-link>
     </body>
     <style>
         body {
@@ -27,14 +27,13 @@
             height: 300px;
         }
 
-        #vwclink::part(main) {
-            background-color: lightgray;
-            width: 100px;
-            height: 40px;
+        #richlink::part(main) {
+            width: 80px;
+            height: 30px;
             padding: 8px;
         }
 
-        #vwclink::part(menu) {
+        #richlink::part(menu) {
         }
     </style>
 </html>

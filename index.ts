@@ -1,2 +1,2 @@
 export { VWCCarousel } from "./src/vwc-carousel/vwc-carousel";
-export { VWCLink } from "./src/vwc-link/vwc-link";
+export { VWCRichLink } from "./src/rich-link/rich-link";

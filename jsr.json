@@ -1,7 +1,7 @@
 {
   "name": "@cohammo/vwc",
   "version": "0.3.0",
-  "license": "Apache 2.0",
+  "license": "Apache-2.0",
   "exports": {
     ".": "./index.ts",
     "./carousel": "./src/vwc-carousel/vwc-carousel.ts",

@@ -1,10 +1,11 @@
 {
   "name": "@cohammo/vwc",
-  "version": "0.2.0",
-  "license": "MIT",
+  "version": "0.3.0",
+  "license": "Apache 2.0",
   "exports": {
     ".": "./index.ts",
-    "./carousel": "./src/carousel/vwc-carousel.ts"
+    "./carousel": "./src/vwc-carousel/vwc-carousel.ts",
+    "./rich-link": "./src/rich-link/rich-link.ts"
   },
   "exclude": ["assets"]
 }

@@ -2,7 +2,7 @@
   "name": "vanilla-web-components",
   "type": "module",
   "devDependencies": {
-    "vite": "^8.4.0"
+    "vite": "^8.4.6"
   },
   "scripts": {
     "dev": "vite dev",
